@@ -1,0 +1,115 @@
+{
+  "_comment": "Multi-AI Provider Router config. enabled=true allows a provider to be used. The API key is read from the environment variable named in api_key_env (or from a local .env file). priority: lower number = tried first. daily_limit: max calls per day (null = unlimited), reset at midnight America/Chicago. type: openai_compatible | anthropic | gemini. roles are informational.",
+  "providers": [
+    {
+      "name": "perplexity",
+      "enabled": true,
+      "priority": 1,
+      "type": "openai_compatible",
+      "base_url": "https://api.perplexity.ai/chat/completions",
+      "model": "sonar",
+      "api_key_env": "PERPLEXITY_API_KEY",
+      "daily_limit": 50,
+      "timeout_seconds": 45,
+      "max_tokens": 700,
+      "roles": [
+        "news_research",
+        "synthesis"
+      ]
+    },
+    {
+      "name": "claude",
+      "enabled": true,
+      "priority": 2,
+      "type": "anthropic",
+      "base_url": "https://api.anthropic.com/v1/messages",
+      "model": "claude-sonnet-4-5",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "daily_limit": 50,
+      "timeout_seconds": 45,
+      "max_tokens": 700,
+      "roles": [
+        "synthesis"
+      ]
+    },
+    {
+      "name": "gemini",
+      "enabled": true,
+      "priority": 3,
+      "type": "gemini",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta",
+      "model": "gemini-3-flash-preview",
+      "api_key_env": "GEMINI_API_KEY",
+      "daily_limit": 100,
+      "timeout_seconds": 45,
+      "max_tokens": 2500,
+      "roles": [
+        "synthesis",
+        "news_research"
+      ]
+    },
+    {
+      "name": "grok",
+      "enabled": false,
+      "priority": 4,
+      "type": "openai_compatible",
+      "base_url": "https://api.x.ai/v1/chat/completions",
+      "model": "grok-4",
+      "api_key_env": "XAI_API_KEY",
+      "daily_limit": 50,
+      "timeout_seconds": 45,
+      "max_tokens": 700,
+      "roles": [
+        "synthesis",
+        "news_research"
+      ]
+    },
+    {
+      "name": "openai",
+      "enabled": false,
+      "priority": 5,
+      "type": "openai_compatible",
+      "base_url": "https://api.openai.com/v1/chat/completions",
+      "model": "gpt-4.1-mini",
+      "api_key_env": "OPENAI_API_KEY",
+      "daily_limit": 50,
+      "timeout_seconds": 45,
+      "max_tokens": 700,
+      "roles": [
+        "synthesis"
+      ]
+    },
+    {
+      "name": "openrouter",
+      "enabled": true,
+      "priority": 3,
+      "type": "openai_compatible",
+      "base_url": "https://openrouter.ai/api/v1/chat/completions",
+      "model": "openrouter/free",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "daily_limit": 50,
+      "timeout_seconds": 45,
+      "max_tokens": 1500,
+      "roles": [
+        "synthesis",
+        "news_research"
+      ]
+    },
+    {
+      "name": "cerebras",
+      "enabled": true,
+      "priority": 4,
+      "type": "openai_compatible",
+      "base_url": "https://api.cerebras.ai/v1/chat/completions",
+      "model": "gpt-oss-120b",
+      "api_key_env": "CEREBRAS_API_KEY",
+      "daily_limit": 50,
+      "timeout_seconds": 45,
+      "max_tokens": 1500,
+      "roles": [
+        "synthesis"
+      ]
+    }
+  ],
+  "routing_strategy": "balanced"
+}

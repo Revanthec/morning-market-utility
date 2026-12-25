@@ -1,0 +1,623 @@
+{
+  "_comment": "Editable watchlist. 'weight' = approximate S&P 500 index weight in % (used for weight-adjusted breadth). Edit, add or remove tickers freely. Use Yahoo Finance symbols (BRK-B, not BRK.B).",
+  "default_preset": "top50",
+  "presets": {
+    "top50": [
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 7.3
+      },
+      {
+        "symbol": "AAPL",
+        "name": "Apple",
+        "weight": 6.6
+      },
+      {
+        "symbol": "MSFT",
+        "name": "Microsoft",
+        "weight": 6.1
+      },
+      {
+        "symbol": "AMZN",
+        "name": "Amazon",
+        "weight": 3.9
+      },
+      {
+        "symbol": "GOOGL",
+        "name": "Alphabet A",
+        "weight": 3.1
+      },
+      {
+        "symbol": "AVGO",
+        "name": "Broadcom",
+        "weight": 2.7
+      },
+      {
+        "symbol": "GOOG",
+        "name": "Alphabet C",
+        "weight": 2.5
+      },
+      {
+        "symbol": "META",
+        "name": "Meta Platforms",
+        "weight": 2.5
+      },
+      {
+        "symbol": "TSLA",
+        "name": "Tesla",
+        "weight": 2
+      },
+      {
+        "symbol": "BRK-B",
+        "name": "Berkshire Hathaway B",
+        "weight": 1.6
+      },
+      {
+        "symbol": "JPM",
+        "name": "JPMorgan Chase",
+        "weight": 1.4
+      },
+      {
+        "symbol": "LLY",
+        "name": "Eli Lilly",
+        "weight": 1.2
+      },
+      {
+        "symbol": "V",
+        "name": "Visa",
+        "weight": 1
+      },
+      {
+        "symbol": "NFLX",
+        "name": "Netflix",
+        "weight": 0.9
+      },
+      {
+        "symbol": "XOM",
+        "name": "Exxon Mobil",
+        "weight": 0.9
+      },
+      {
+        "symbol": "MA",
+        "name": "Mastercard",
+        "weight": 0.8
+      },
+      {
+        "symbol": "COST",
+        "name": "Costco",
+        "weight": 0.8
+      },
+      {
+        "symbol": "WMT",
+        "name": "Walmart",
+        "weight": 0.8
+      },
+      {
+        "symbol": "JNJ",
+        "name": "Johnson & Johnson",
+        "weight": 0.8
+      },
+      {
+        "symbol": "ORCL",
+        "name": "Oracle",
+        "weight": 0.8
+      },
+      {
+        "symbol": "HD",
+        "name": "Home Depot",
+        "weight": 0.7
+      },
+      {
+        "symbol": "PG",
+        "name": "Procter & Gamble",
+        "weight": 0.7
+      },
+      {
+        "symbol": "ABBV",
+        "name": "AbbVie",
+        "weight": 0.7
+      },
+      {
+        "symbol": "PLTR",
+        "name": "Palantir",
+        "weight": 0.7
+      },
+      {
+        "symbol": "BAC",
+        "name": "Bank of America",
+        "weight": 0.6
+      },
+      {
+        "symbol": "CVX",
+        "name": "Chevron",
+        "weight": 0.5
+      },
+      {
+        "symbol": "KO",
+        "name": "Coca-Cola",
+        "weight": 0.5
+      },
+      {
+        "symbol": "GE",
+        "name": "GE Aerospace",
+        "weight": 0.5
+      },
+      {
+        "symbol": "AMD",
+        "name": "Advanced Micro Devices",
+        "weight": 0.5
+      },
+      {
+        "symbol": "CSCO",
+        "name": "Cisco",
+        "weight": 0.5
+      },
+      {
+        "symbol": "PM",
+        "name": "Philip Morris",
+        "weight": 0.5
+      },
+      {
+        "symbol": "WFC",
+        "name": "Wells Fargo",
+        "weight": 0.5
+      },
+      {
+        "symbol": "CRM",
+        "name": "Salesforce",
+        "weight": 0.5
+      },
+      {
+        "symbol": "IBM",
+        "name": "IBM",
+        "weight": 0.5
+      },
+      {
+        "symbol": "UNH",
+        "name": "UnitedHealth",
+        "weight": 0.5
+      },
+      {
+        "symbol": "ABT",
+        "name": "Abbott Labs",
+        "weight": 0.4
+      },
+      {
+        "symbol": "MS",
+        "name": "Morgan Stanley",
+        "weight": 0.4
+      },
+      {
+        "symbol": "LIN",
+        "name": "Linde",
+        "weight": 0.4
+      },
+      {
+        "symbol": "MCD",
+        "name": "McDonald's",
+        "weight": 0.4
+      },
+      {
+        "symbol": "INTU",
+        "name": "Intuit",
+        "weight": 0.4
+      },
+      {
+        "symbol": "DIS",
+        "name": "Walt Disney",
+        "weight": 0.4
+      },
+      {
+        "symbol": "AXP",
+        "name": "American Express",
+        "weight": 0.4
+      },
+      {
+        "symbol": "T",
+        "name": "AT&T",
+        "weight": 0.4
+      },
+      {
+        "symbol": "MRK",
+        "name": "Merck",
+        "weight": 0.4
+      },
+      {
+        "symbol": "NOW",
+        "name": "ServiceNow",
+        "weight": 0.3
+      },
+      {
+        "symbol": "GS",
+        "name": "Goldman Sachs",
+        "weight": 0.4
+      },
+      {
+        "symbol": "ISRG",
+        "name": "Intuitive Surgical",
+        "weight": 0.3
+      },
+      {
+        "symbol": "UBER",
+        "name": "Uber",
+        "weight": 0.3
+      },
+      {
+        "symbol": "TXN",
+        "name": "Texas Instruments",
+        "weight": 0.3
+      },
+      {
+        "symbol": "CAT",
+        "name": "Caterpillar",
+        "weight": 0.4
+      }
+    ],
+    "nasdaq25": [
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 9.5
+      },
+      {
+        "symbol": "AAPL",
+        "name": "Apple",
+        "weight": 8.8
+      },
+      {
+        "symbol": "MSFT",
+        "name": "Microsoft",
+        "weight": 8
+      },
+      {
+        "symbol": "AMZN",
+        "name": "Amazon",
+        "weight": 5.4
+      },
+      {
+        "symbol": "AVGO",
+        "name": "Broadcom",
+        "weight": 4.6
+      },
+      {
+        "symbol": "META",
+        "name": "Meta Platforms",
+        "weight": 3.6
+      },
+      {
+        "symbol": "TSLA",
+        "name": "Tesla",
+        "weight": 3.2
+      },
+      {
+        "symbol": "GOOGL",
+        "name": "Alphabet A",
+        "weight": 3
+      },
+      {
+        "symbol": "GOOG",
+        "name": "Alphabet C",
+        "weight": 2.9
+      },
+      {
+        "symbol": "NFLX",
+        "name": "Netflix",
+        "weight": 2.6
+      },
+      {
+        "symbol": "COST",
+        "name": "Costco",
+        "weight": 2.4
+      },
+      {
+        "symbol": "PLTR",
+        "name": "Palantir",
+        "weight": 2.2
+      },
+      {
+        "symbol": "AMD",
+        "name": "Advanced Micro Devices",
+        "weight": 1.8
+      },
+      {
+        "symbol": "CSCO",
+        "name": "Cisco",
+        "weight": 1.6
+      },
+      {
+        "symbol": "TMUS",
+        "name": "T-Mobile US",
+        "weight": 1.3
+      },
+      {
+        "symbol": "LIN",
+        "name": "Linde",
+        "weight": 1.1
+      },
+      {
+        "symbol": "INTU",
+        "name": "Intuit",
+        "weight": 1.1
+      },
+      {
+        "symbol": "PEP",
+        "name": "PepsiCo",
+        "weight": 1
+      },
+      {
+        "symbol": "AMAT",
+        "name": "Applied Materials",
+        "weight": 1
+      },
+      {
+        "symbol": "ISRG",
+        "name": "Intuitive Surgical",
+        "weight": 1
+      },
+      {
+        "symbol": "QCOM",
+        "name": "Qualcomm",
+        "weight": 0.9
+      },
+      {
+        "symbol": "TXN",
+        "name": "Texas Instruments",
+        "weight": 0.9
+      },
+      {
+        "symbol": "BKNG",
+        "name": "Booking Holdings",
+        "weight": 0.9
+      },
+      {
+        "symbol": "MU",
+        "name": "Micron",
+        "weight": 0.9
+      },
+      {
+        "symbol": "ADBE",
+        "name": "Adobe",
+        "weight": 0.8
+      }
+    ],
+    "dow30": [
+      {
+        "symbol": "GS",
+        "name": "Goldman Sachs",
+        "weight": 8
+      },
+      {
+        "symbol": "MSFT",
+        "name": "Microsoft",
+        "weight": 6.5
+      },
+      {
+        "symbol": "CAT",
+        "name": "Caterpillar",
+        "weight": 6
+      },
+      {
+        "symbol": "HD",
+        "name": "Home Depot",
+        "weight": 5.5
+      },
+      {
+        "symbol": "SHW",
+        "name": "Sherwin-Williams",
+        "weight": 5
+      },
+      {
+        "symbol": "V",
+        "name": "Visa",
+        "weight": 4.8
+      },
+      {
+        "symbol": "AXP",
+        "name": "American Express",
+        "weight": 4.6
+      },
+      {
+        "symbol": "UNH",
+        "name": "UnitedHealth",
+        "weight": 4.5
+      },
+      {
+        "symbol": "AMGN",
+        "name": "Amgen",
+        "weight": 4.3
+      },
+      {
+        "symbol": "MCD",
+        "name": "McDonald's",
+        "weight": 4.3
+      },
+      {
+        "symbol": "JPM",
+        "name": "JPMorgan Chase",
+        "weight": 4.2
+      },
+      {
+        "symbol": "TRV",
+        "name": "Travelers",
+        "weight": 4
+      },
+      {
+        "symbol": "CRM",
+        "name": "Salesforce",
+        "weight": 3.8
+      },
+      {
+        "symbol": "AAPL",
+        "name": "Apple",
+        "weight": 3.6
+      },
+      {
+        "symbol": "IBM",
+        "name": "IBM",
+        "weight": 3.5
+      },
+      {
+        "symbol": "AMZN",
+        "name": "Amazon",
+        "weight": 3.3
+      },
+      {
+        "symbol": "JNJ",
+        "name": "Johnson & Johnson",
+        "weight": 3
+      },
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 2.6
+      },
+      {
+        "symbol": "BA",
+        "name": "Boeing",
+        "weight": 2.6
+      },
+      {
+        "symbol": "PG",
+        "name": "Procter & Gamble",
+        "weight": 2.3
+      },
+      {
+        "symbol": "MMM",
+        "name": "3M",
+        "weight": 2.2
+      },
+      {
+        "symbol": "CVX",
+        "name": "Chevron",
+        "weight": 2.2
+      },
+      {
+        "symbol": "WMT",
+        "name": "Walmart",
+        "weight": 1.9
+      },
+      {
+        "symbol": "HON",
+        "name": "Honeywell",
+        "weight": 1.6
+      },
+      {
+        "symbol": "DIS",
+        "name": "Walt Disney",
+        "weight": 1.6
+      },
+      {
+        "symbol": "MRK",
+        "name": "Merck",
+        "weight": 1.4
+      },
+      {
+        "symbol": "CSCO",
+        "name": "Cisco",
+        "weight": 1.1
+      },
+      {
+        "symbol": "KO",
+        "name": "Coca-Cola",
+        "weight": 1
+      },
+      {
+        "symbol": "NKE",
+        "name": "Nike",
+        "weight": 0.9
+      },
+      {
+        "symbol": "VZ",
+        "name": "Verizon",
+        "weight": 0.6
+      }
+    ],
+    "mag7": [
+      {
+        "symbol": "NVDA",
+        "name": "NVIDIA",
+        "weight": 7.3
+      },
+      {
+        "symbol": "AAPL",
+        "name": "Apple",
+        "weight": 6.6
+      },
+      {
+        "symbol": "MSFT",
+        "name": "Microsoft",
+        "weight": 6.1
+      },
+      {
+        "symbol": "AMZN",
+        "name": "Amazon",
+        "weight": 3.9
+      },
+      {
+        "symbol": "GOOGL",
+        "name": "Alphabet A",
+        "weight": 3.1
+      },
+      {
+        "symbol": "META",
+        "name": "Meta Platforms",
+        "weight": 2.5
+      },
+      {
+        "symbol": "TSLA",
+        "name": "Tesla",
+        "weight": 2
+      }
+    ]
+  },
+  "custom_tickers": [
+    "BMNR"
+  ],
+  "_custom_comment": "custom_tickers are tracked in the stock table, CSV and retail sentiment, but are NOT counted in index breadth (they are not major index movers). Set to [] to disable.",
+  "sentiment_tickers": [
+    "SPY",
+    "QQQ",
+    "NVDA",
+    "AAPL",
+    "TSLA"
+  ],
+  "macro": [
+    {
+      "symbol": "SPY",
+      "name": "S&P 500 ETF"
+    },
+    {
+      "symbol": "QQQ",
+      "name": "Nasdaq-100 ETF"
+    },
+    {
+      "symbol": "DIA",
+      "name": "Dow Jones ETF"
+    },
+    {
+      "symbol": "IWM",
+      "name": "Russell 2000 ETF"
+    },
+    {
+      "symbol": "^VIX",
+      "name": "VIX Volatility"
+    },
+    {
+      "symbol": "^TNX",
+      "name": "US 10Y Yield"
+    },
+    {
+      "symbol": "DX-Y.NYB",
+      "name": "US Dollar Index"
+    },
+    {
+      "symbol": "BTC-USD",
+      "name": "Bitcoin"
+    },
+    {
+      "symbol": "ETH-USD",
+      "name": "Ethereum"
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "_comment": "MCP Server Manager config. Add any number of remote Streamable HTTP (JSON-RPC) MCP servers. enabled=true turns a server on. priority: lower number = tried first (chart/technical alternatives 1-3, TradingView 10 = last-resort MCP; built-in yfinance is always the final fallback). capabilities: any of technicals, news, sentiment (screener is informational). daily_limit: max calls per day (null = unlimited); counters reset at midnight America/Chicago. per_minute_limit: optional soft cap per minute. auth.type: 'query' (API key in URL, auth.param), 'header' (auth.header, e.g. X-Finnhub-Token), 'bearer' (Authorization: Bearer), 'none', or 'oauth' (interactive sign-in, cannot be used by this utility). auth.token_env names the environment variable / .env entry holding the key; never paste secrets here. A server whose token_env is empty is skipped with status 'missing_key' without any network call, and activates automatically once the key is added to .env. tools: mapping of a category to the MCP tool to call and its arguments; per_symbol=true calls the tool once per symbol (up to max_symbols) with {symbol} filled in; {symbols} / {query} placeholders are filled at runtime.",
+  "servers": [
+    {
+      "name": "alpaca",
+      "enabled": true,
+      "protocol": "rest_alpaca",
+      "url": "https://data.alpaca.markets/v2/stocks/snapshots",
+      "priority": 1,
+      "capabilities": [
+        "technicals"
+      ],
+      "daily_limit": null,
+      "per_minute_limit": 200,
+      "timeout_seconds": 10,
+      "auth": {
+        "type": "header",
+        "header": "APCA-API-KEY-ID",
+        "token_env": "ALPACA_API_KEY",
+        "secret_envs": [
+          "ALPACA_SECRET_KEY",
+          "ALPACA_API_SECRET",
+          "ALPACA_API_secret"
+        ]
+      },
+      "tools": {
+        "technicals": {
+          "name": "snapshots",
+          "arguments": {
+            "symbols": "{symbols}"
+          },
+          "per_symbol": false,
+          "max_symbols": 5
+        }
+      },
+      "notes": "Alpaca Market Data API (free paper account: 200 calls/min on IEX feed, no daily cap). Set ALPACA_API_KEY and ALPACA_SECRET_KEY (or ALPACA_API_secret) in .env."
+    },
+    {
+      "name": "alphavantage",
+      "enabled": true,
+      "url": "https://mcp.alphavantage.co/mcp",
+      "priority": 4,
+      "capabilities": [
+        "technicals"
+      ],
+      "daily_limit": 25,
+      "per_minute_limit": null,
+      "timeout_seconds": 10,
+      "auth": {
+        "type": "query",
+        "param": "apikey",
+        "token_env": "ALPHAVANTAGE_API_KEY"
+      },
+      "tools": {
+        "technicals": {
+          "name": "GLOBAL_QUOTE",
+          "arguments": {
+            "symbol": "{symbol}",
+            "datatype": "json"
+          },
+          "per_symbol": true,
+          "max_symbols": 3
+        }
+      },
+      "notes": "Official Alpha Vantage MCP. Free key: https://www.alphavantage.co/support/#api-key (free tier: 25 API requests/day). Chart tools: TIME_SERIES_INTRADAY, TIME_SERIES_DAILY, GLOBAL_QUOTE, RSI, EMA, SMA and more. Uses the legacy 'apikey' URL parameter documented for non-interactive clients. Budget: ~2 probe calls + up to 3 quote calls per run.",
+      "fallback_only": false,
+      "delayed_data": true
+    },
+    {
+      "name": "fmp",
+      "enabled": true,
+      "url": "https://financialmodelingprep.com/mcp",
+      "priority": 2,
+      "capabilities": [
+        "technicals",
+        "news"
+      ],
+      "daily_limit": 250,
+      "per_minute_limit": null,
+      "timeout_seconds": 10,
+      "auth": {
+        "type": "query",
+        "param": "apikey",
+        "token_env": "FMP_API_KEY"
+      },
+      "tools": {
+        "technicals": {
+          "name": "quote",
+          "arguments": {
+            "endpoint": "quote",
+            "symbol": "{symbol}"
+          },
+          "per_symbol": true,
+          "max_symbols": 5
+        }
+      },
+      "notes": "Official FMP MCP. Free key: https://site.financialmodelingprep.com/developer/docs (Basic free plan: 250 calls/day). Tools include chart (EOD + intraday 1/5/15/30-min, 1-hour, 4-hour), quote, technicalIndicators, news. Free plan covers end-of-day data.",
+      "fallback_only": false,
+      "delayed_data": true
+    },
+    {
+      "name": "finnhub",
+      "enabled": true,
+      "url": "https://mcp.finnhub.io/mcp",
+      "priority": 1,
+      "capabilities": [
+        "technicals",
+        "news"
+      ],
+      "daily_limit": null,
+      "per_minute_limit": 60,
+      "timeout_seconds": 10,
+      "auth": {
+        "type": "header",
+        "header": "X-Finnhub-Token",
+        "token_env": "FINNHUB_API_KEY"
+      },
+      "tools": {
+        "technicals": {
+          "name": "quote",
+          "arguments": {
+            "symbol": "{symbol}"
+          },
+          "per_symbol": true,
+          "max_symbols": 5
+        }
+      },
+      "notes": "Official Finnhub MCP (streamable HTTP). Free key: https://finnhub.io/register (free plan: 60 API calls/minute). Tools include quote and ohlc (candles, resolution 1/5/15/30/60/D/W/M)."
+    },
+    {
+      "name": "twelvedata",
+      "enabled": true,
+      "url": "https://api.twelvedata.com/quote",
+      "priority": 3,
+      "capabilities": [
+        "technicals"
+      ],
+      "daily_limit": 800,
+      "per_minute_limit": 8,
+      "timeout_seconds": 10,
+      "auth": {
+        "type": "query",
+        "param": "apikey",
+        "token_env": "TWELVEDATA_API_KEY"
+      },
+      "tools": {
+        "technicals": {
+          "name": "quote",
+          "arguments": {
+            "symbols": "{symbols}"
+          },
+          "per_symbol": false,
+          "max_symbols": 5
+        }
+      },
+      "notes": "Twelve Data API (800 credits/day, 8/min free). Free key: https://twelvedata.com/account/api-keys. Set TWELVEDATA_API_KEY in .env to activate.",
+      "protocol": "rest_twelvedata"
+    },
+    {
+      "name": "massive",
+      "enabled": false,
+      "url": "https://mcp.massive.com/",
+      "priority": 5,
+      "capabilities": [
+        "technicals"
+      ],
+      "daily_limit": null,
+      "per_minute_limit": null,
+      "timeout_seconds": 10,
+      "auth": {
+        "type": "oauth"
+      },
+      "tools": {},
+      "notes": "Massive (formerly Polygon.io) hosted MCP authenticates over OAuth, so this desktop utility cannot use it directly. Left disabled."
+    },
+    {
+      "name": "tradingview",
+      "enabled": true,
+      "url": "https://mcp.tradingview.com/mcp",
+      "priority": 10,
+      "capabilities": [
+        "technicals",
+        "screener",
+        "news"
+      ],
+      "daily_limit": 50,
+      "per_minute_limit": 10,
+      "timeout_seconds": 8,
+      "auth": {
+        "type": "bearer",
+        "token_env": "TRADINGVIEW_MCP_TOKEN"
+      },
+      "tools": {},
+      "notes": "Last-resort MCP for charts, tried only after the alternative chart servers above. TradingView MCP normally uses OAuth sign-in (paid plan required). Without TRADINGVIEW_MCP_TOKEN it is skipped with status missing_key and no call is made, saving TradingView quota. Daily limits by plan: Essential 10, Plus 20, Premium 50, Ultimate 500.",
+      "fallback_only": true
+    },
+    {
+      "name": "stocktwits",
+      "enabled": false,
+      "url": "https://mcp.stocktwits.com/mcp",
+      "priority": 11,
+      "capabilities": [
+        "sentiment",
+        "news"
+      ],
+      "daily_limit": 100,
+      "per_minute_limit": 20,
+      "timeout_seconds": 8,
+      "auth": {
+        "type": "bearer",
+        "token_env": "STOCKTWITS_MCP_TOKEN"
+      },
+      "tools": {},
+      "notes": "Placeholder for a Stocktwits MCP server. The built-in provider already reads the public Stocktwits stream without any key."
+    },
+    {
+      "name": "custom",
+      "enabled": false,
+      "url": "https://your-mcp-server.example.com/mcp",
+      "priority": 12,
+      "capabilities": [
+        "technicals",
+        "news",
+        "sentiment"
+      ],
+      "daily_limit": null,
+      "per_minute_limit": null,
+      "timeout_seconds": 8,
+      "auth": {
+        "type": "bearer",
+        "token_env": "CUSTOM_MCP_TOKEN"
+      },
+      "headers": {},
+      "tools": {
+        "news": {
+          "name": "get_market_news",
+          "arguments": {
+            "query": "{query}"
+          }
+        },
+        "sentiment": {
+          "name": "get_sentiment",
+          "arguments": {
+            "symbols": "{symbols}"
+          }
+        }
+      },
+      "notes": "Template: copy this block, rename it, set the URL and enable it."
+    }
+  ],
+  "routing_strategy": "balanced"
+}
